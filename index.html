@@ -34,7 +34,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -68,7 +68,7 @@
 
     .hero p {
       color: #e2ede7;
-      max-width: 740px;
+      max-width: 780px;
       font-size: 1.02rem;
       margin-bottom: 22px;
     }
@@ -86,9 +86,10 @@
       gap: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.94rem;
-      padding: 11px 18px;
+      font-size: 0.92rem;
+      padding: 10px 16px;
       border-radius: 10px;
+      border: 1px solid transparent;
       transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
     }
@@ -109,7 +110,7 @@
     .btn-secondary {
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .btn-secondary:hover {
@@ -119,12 +120,17 @@
     .btn-outline {
       background: var(--surface);
       color: var(--accent);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
     .btn-outline:hover {
       background: var(--surface-alt);
       border-color: var(--accent);
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 0.84rem;
     }
 
     .section {
@@ -148,16 +154,16 @@
 
     .section-header p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
 
-    .card {
+    .tool-card, .card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -166,6 +172,17 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+    }
+
+    .tool-card h3, .card h3 {
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .tool-sub, .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
     .card-badge {
@@ -179,22 +196,103 @@
       margin-bottom: 8px;
     }
 
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
+    .takeaway-list {
+      padding-left: 18px;
+      margin-top: 8px;
       color: var(--text);
+      font-size: 0.9rem;
     }
 
-    .card p {
-      font-size: 0.92rem;
+    .takeaway-list li {
+      margin-bottom: 5px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    summary {
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 8px;
+      font-size: 0.86rem;
     }
 
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 4px;
     }
 
     .cert-box {
@@ -228,31 +326,6 @@
       margin-bottom: 14px;
     }
 
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-
-    .pillar {
-      padding: 16px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .pillar strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 4px;
-      font-size: 0.98rem;
-    }
-
-    .pillar span {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
     footer {
       text-align: center;
       color: var(--muted);
@@ -266,16 +339,12 @@
       font-weight: 600;
     }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
-
     @media (max-width: 720px) {
       .hero, .section {
         padding: 22px 18px;
       }
 
-      .cert-box {
+      .cert-box, .metrics {
         grid-template-columns: 1fr;
       }
     }
@@ -287,126 +356,108 @@
       <span class="tag">Renewable Energy • Sustainability Management • Reporting</span>
       <h1>Kaif Qureshi</h1>
       <p>
-        B.Voc in Solar Energy graduate with hands-on data analysis experience and published work spanning
-        carbon credits, sustainability management, and urban air quality. Focused on clean energy systems,
-        structured sustainability reporting, and practical management insights.
+        B.Voc in Solar Energy graduate with data analysis experience and published work spanning carbon credits,
+        sustainability management, and urban air quality. Focused on clean energy systems, sustainability
+        reporting frameworks (CSRD & ESRS), and structured analytical workflows.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#research">View Research & Reports</a>
-        <a class="btn btn-secondary" href="./skills.pdf" target="_blank" rel="noopener">Open Skills Profile (PDF)</a>
-        <a class="btn btn-secondary" href="#credentials">Credentials</a>
+        <a class="btn btn-primary" href="#live-tools">Live AQI & Solar Calculator</a>
+        <a class="btn btn-secondary" href="#research">Research & Reports</a>
+        <a class="btn btn-secondary" href="./skills.pdf" target="_blank" rel="noopener">Skills PDF</a>
         <a class="btn btn-secondary" href="https://github.com/kaifqureshi457-oss/Renewable-energy-portfolio" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </header>
 
-    <section class="section" id="focus">
+    <section class="section" id="live-tools">
       <div class="section-header">
-        <h2>Core Focus Areas</h2>
-        <p>Connecting solar energy fundamentals, data organization, and sustainability reporting frameworks.</p>
+        <h2>Interactive Tools (Always-On in Browser)</h2>
+        <p>Live air quality lookup and solar energy estimation running directly on GitHub Pages.</p>
       </div>
-      <div class="pillars">
-        <div class="pillar">
-          <strong>Solar & Clean Energy</strong>
-          <span>B.Voc in Solar Energy, 5kW grid-connected solar PV AutoCAD design, and decentralized energy context.</span>
-        </div>
-        <div class="pillar">
-          <strong>Sustainability & Carbon</strong>
-          <span>Analysis and research on carbon credits, sustainability management, and climate/environmental governance.</span>
-        </div>
-        <div class="pillar">
-          <strong>Reporting & Data</strong>
-          <span>CSRD & ESRS reporting concepts, structured datasets, dashboards, and automated reporting workflows.</span>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="research">
-      <div class="section-header">
-        <h2>Research Reports & Portfolio Files</h2>
-        <p>Direct links to reports and summary documents hosted in this repository.</p>
-      </div>
       <div class="grid-2">
-        <article class="card">
+        <!-- LIVE AQI MODULE -->
+        <div class="tool-card">
           <div>
-            <span class="card-badge">Sustainability & Markets</span>
-            <h3>Carbon Credits & Sustainability Management Report</h3>
-            <p>
-              Examines carbon credits, sustainability management practices, and how organizations structure
-              climate and environmental accountability.
-            </p>
+            <span class="card-badge">Air Quality Monitor</span>
+            <h3>Live AQI & Particulates</h3>
+            <p class="tool-sub">Choose a preset city or enter custom coordinates to fetch current air quality.</p>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./carbon_credits_report.pdf" target="_blank" rel="noopener">View PDF</a>
-            <a class="btn btn-outline" href="./carbon_credits_report.pdf" download>Download</a>
-          </div>
-        </article>
 
-        <article class="card">
-          <div>
-            <span class="card-badge">Research & Policy</span>
-            <h3>Research & Portfolio Report</h3>
-            <p>
-              Covers research work and analytical findings across sustainability, environmental governance,
-              and clean energy context.
-            </p>
+          <div class="presets">
+            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Muzaffarnagar', 29.4727, 77.7085)">Muzaffarnagar</button>
+            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('New Delhi', 28.6139, 77.2090)">New Delhi</button>
+            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Berlin', 52.5200, 13.4050)">Berlin</button>
+            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Paris', 48.8566, 2.3522)">Paris</button>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./kaif_qureshi_report.pdf" target="_blank" rel="noopener">View PDF</a>
-            <a class="btn btn-outline" href="./kaif_qureshi_report.pdf" download>Download</a>
-          </div>
-        </article>
 
-        <article class="card">
-          <div>
-            <span class="card-badge">Capabilities & Tools</span>
-            <h3>Skills & Experience Overview</h3>
-            <p>
-              Summarizes analytical, reporting, research, and technical tools across solar energy, data
-              workflows, and sustainability topics.
-            </p>
+          <div class="form-grid">
+            <div>
+              <label for="latInput">Latitude</label>
+              <input id="latInput" type="number" step="0.0001" value="29.4727" />
+            </div>
+            <div>
+              <label for="lonInput">Longitude</label>
+              <input id="lonInput" type="number" step="0.0001" value="77.7085" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn btn-outline btn-small" style="width:100%;" onclick="fetchAqi()">Fetch AQI</button>
+            </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./skills.pdf" target="_blank" rel="noopener">View Skills PDF</a>
-            <a class="btn btn-outline" href="./skills.pdf" download>Download</a>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <section class="section" id="credentials">
-      <div class="section-header">
-        <h2>Certifications & Training</h2>
-        <p>Supporting coursework aligned with EU sustainability reporting standards.</p>
-      </div>
-      <div class="cert-box">
-        <img
-          src="./position-green-certificate-kaif-qureshi.png"
-          alt="Position Green CSRD and ESRS Certificate for Kaif Qureshi"
-        />
-        <div class="cert-details">
-          <span class="card-badge">Position Green Academy</span>
-          <h3>CSRD & ESRS Certificate</h3>
-          <p>
-            Covers the Corporate Sustainability Reporting Directive (CSRD) and European Sustainability
-            Reporting Standards (ESRS), including reporting context, disclosure structure, and assurance basics.
-          </p>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./position-green-certificate-kaif-qureshi.png" target="_blank" rel="noopener">
-              Open Full Certificate
-            </a>
+          <div class="metrics">
+            <div class="metric-box">
+              <span class="metric-label">US AQI</span>
+              <span class="metric-value" id="aqiVal">--</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">PM2.5 (μg/m³)</span>
+              <span class="metric-value" id="pm25Val">--</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">PM10 (μg/m³)</span>
+              <span class="metric-value" id="pm10Val">--</span>
+            </div>
           </div>
+
+          <p class="status-note" id="aqiStatus">Loading Muzaffarnagar air quality...</p>
+
+          <details>
+            <summary>Data Source & Context</summary>
+            <p>
+              Queries the Open-Meteo Air Quality API for real-time US AQI, PM2.5, and PM10 readings,
+              supporting my research focus on urban air quality transitions and environmental governance.
+            </p>
+          </details>
         </div>
-      </div>
-    </section>
 
-    <footer>
-      <p>
-        Kaif Qureshi • Hosted on
-        <a href="https://kaifqureshi457-oss.github.io/Renewable-energy-portfolio/" target="_blank" rel="noopener">
-          GitHub Pages
-        </a>
-      </p>
-    </footer>
-  </div>
-</body>
-</html>
+        <!-- SOLAR ENERGY CALCULATOR MODULE -->
+        <div class="tool-card">
+          <div>
+            <span class="card-badge">Solar PV Estimator</span>
+            <h3>Solar Energy Calculation</h3>
+            <p class="tool-sub">Estimate daily generation, annual yield, and indicative CO&sub2; savings.</p>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="solarKw">Capacity (kW)</label>
+              <input id="solarKw" type="number" min="0.1" step="0.5" value="5" oninput="calculateSolar()" />
+            </div>
+            <div>
+              <label for="sunHours">Sun Hours / Day</label>
+              <input id="sunHours" type="number" min="1" max="12" step="0.5" value="5.0" oninput="calculateSolar()" />
+            </div>
+            <div>
+              <label for="perfRatio">Perf. Ratio (0–1)</label>
+              <input id="perfRatio" type="number" min="0.4" max="1.0" step="0.01" value="0.80" oninput="calculateSolar()" />
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-box">
+              <span class="metric-label">Daily (kWh)</span>
+              <span class="metric-value" id="dailyKwh">20.0</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Annual (kWh)</span>
+              <span class="
