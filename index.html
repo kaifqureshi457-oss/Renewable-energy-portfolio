@@ -370,21 +370,20 @@
 
     <section class="section" id="live-tools">
       <div class="section-header">
-        <h2>Interactive Tools (Always-On in Browser)</h2>
-        <p>Live air quality lookup and solar energy estimation running directly on GitHub Pages.</p>
+        <h2>Interactive Analytics</h2>
+        <p>Live urban air quality monitoring and solar PV generation estimation.</p>
       </div>
 
       <div class="grid-2">
         <!-- LIVE AQI MODULE -->
         <div class="tool-card">
           <div>
-            <span class="card-badge">Air Quality Monitor</span>
+            <span class="card-badge">Urban Air Quality</span>
             <h3>Live AQI & Particulates</h3>
-            <p class="tool-sub">Choose a preset city or enter custom coordinates to fetch current air quality.</p>
+            <p class="tool-sub">Track current air quality in New Delhi or compare European benchmarks.</p>
           </div>
 
           <div class="presets">
-            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Muzaffarnagar', 29.4727, 77.7085)">Muzaffarnagar</button>
             <button type="button" class="btn btn-outline btn-small" onclick="setLocation('New Delhi', 28.6139, 77.2090)">New Delhi</button>
             <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Berlin', 52.5200, 13.4050)">Berlin</button>
             <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Paris', 48.8566, 2.3522)">Paris</button>
@@ -393,14 +392,14 @@
           <div class="form-grid">
             <div>
               <label for="latInput">Latitude</label>
-              <input id="latInput" type="number" step="0.0001" value="29.4727" />
+              <input id="latInput" type="number" step="0.0001" value="28.6139" />
             </div>
             <div>
               <label for="lonInput">Longitude</label>
-              <input id="lonInput" type="number" step="0.0001" value="77.7085" />
+              <input id="lonInput" type="number" step="0.0001" value="77.2090" />
             </div>
             <div style="display:flex; align-items:flex-end;">
-              <button type="button" class="btn btn-outline btn-small" style="width:100%;" onclick="fetchAqi()">Fetch AQI</button>
+              <button type="button" class="btn btn-outline btn-small" style="width:100%;" onclick="fetchAqi(true)">Update</button>
             </div>
           </div>
 
@@ -419,13 +418,13 @@
             </div>
           </div>
 
-          <p class="status-note" id="aqiStatus">Loading Muzaffarnagar air quality...</p>
+          <p class="status-note" id="aqiStatus">Loading New Delhi air quality...</p>
 
           <details>
             <summary>Data Source & Context</summary>
             <p>
-              Queries the Open-Meteo Air Quality API for real-time US AQI, PM2.5, and PM10 readings,
-              supporting my research focus on urban air quality transitions and environmental governance.
+              Fetches live atmospheric composition data (US AQI, PM2.5, PM10) via the Open-Meteo Air Quality API,
+              connecting directly to my longitudinal urban air quality governance research.
             </p>
           </details>
         </div>
@@ -435,7 +434,7 @@
           <div>
             <span class="card-badge">Solar PV Estimator</span>
             <h3>Solar Energy Calculation</h3>
-            <p class="tool-sub">Estimate daily generation, annual yield, and indicative CO&sub2; savings.</p>
+            <p class="tool-sub">Estimate daily generation, annual yield, and indicative CO&sub2; offset.</p>
           </div>
 
           <div class="form-grid">
@@ -468,7 +467,7 @@
             </div>
           </div>
 
-          <p class="status-note">Default 5 kW setup reflects practical residential/small-scale solar PV sizing.</p>
+          <p class="status-note">Default 5 kW setup reflects small-scale grid-connected solar PV sizing.</p>
 
           <details>
             <summary>Formula & Assumptions</summary>
@@ -485,7 +484,7 @@
     <section class="section" id="research">
       <div class="section-header">
         <h2>Research Reports & Portfolio Files</h2>
-        <p>Key takeaways and direct PDF access for my research and analytical work.</p>
+        <p>Key findings and direct PDF access for my research and analytical work.</p>
       </div>
       <div class="grid-2">
         <article class="card">
@@ -529,42 +528,12 @@
             <p>Summarizes my background across solar energy, data analysis, reporting workflows, and sustainability topics.</p>
             <ul class="takeaway-list">
               <li><strong>Background:</strong> Bachelor in Solar Energy (7.43 CGPA) + 5-month Data Analyst internship + AutoCAD 5kW solar PV design.</li>
-              <li><strong>Tools:</strong> Structured datasets, dashboards/reporting automation, CSRD/ESRS concepts, and AI-assisted Streamlit/web builds.</li>
+              <li><strong>Tools:</strong> Structured datasets, dashboards/reporting automation, CSRD/ESRS concepts, and AI-assisted web/reporting builds.</li>
             </ul>
           </div>
           <div class="card-actions">
             <a class="btn btn-outline" href="./skills.pdf" target="_blank" rel="noopener">View Skills PDF</a>
             <a class="btn btn-outline" href="./skills.pdf" download>Download</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="alignment">
-      <div class="section-header">
-        <h2>How This Profile Fits Admissions & Roles</h2>
-        <p>Focused on renewable energy and sustainability management/reporting rather than scattered topics.</p>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <div>
-            <span class="card-badge">2027 Master's & Erasmus Mundus</span>
-            <h3>Academic & Scholarship Fit</h3>
-            <p>
-              Bridges solar energy fundamentals, structured data/reporting, and sustainability management—ideal for
-              interdisciplinary programs in renewable energy management, sustainable energy systems, and environmental policy.
-            </p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="card-badge">Remote & Part-Time Work</span>
-            <h3>Practical Value for Teams</h3>
-            <p>
-              Ready to assist with sustainability/ESG reporting research, clean energy and climate summaries,
-              structured data organization/dashboards, and lightweight web/reporting prototypes.
-            </p>
           </div>
         </article>
       </div>
@@ -607,35 +576,47 @@
   </div>
 
   <script>
-    let selectedCity = "Muzaffarnagar";
+    let selectedCity = "New Delhi";
 
     function setLocation(cityName, lat, lon) {
       selectedCity = cityName;
       document.getElementById("latInput").value = lat;
       document.getElementById("lonInput").value = lon;
-      fetchAqi();
+      fetchAqi(false);
     }
 
-    async function fetchAqi() {
-      const lat = document.getElementById("latInput").value;
-      const lon = document.getElementById("lonInput").value;
+    async function fetchAqi(isManual) {
+      const lat = parseFloat(document.getElementById("latInput").value);
+      const lon = parseFloat(document.getElementById("lonInput").value);
       const statusEl = document.getElementById("aqiStatus");
+      const label = isManual ? `Coordinates (${lat}, ${lon})` : `${selectedCity} (${lat}, ${lon})`;
 
-      statusEl.textContent = `Fetching live AQI for ${selectedCity} (${lat}, ${lon})...`;
+      if (Number.isNaN(lat) || Number.isNaN(lon)) {
+        statusEl.textContent = "Please enter valid latitude and longitude values.";
+        return;
+      }
+
+      statusEl.textContent = `Fetching live AQI for ${label}...`;
 
       try {
-        const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}¤t=us_aqi,pm2_5,pm10`;
+        const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}¤t=us_aqi,pm2_5,pm10&hourly=us_aqi,pm2_5,pm10&forecast_days=1&timezone=auto`;
         const res = await fetch(url);
-        if (!res.ok) throw new Error("Network response was not ok");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const current = data.current || {};
 
-        document.getElementById("aqiVal").textContent = current.us_aqi ?? "N/A";
-        document.getElementById("pm25Val").textContent = current.pm2_5 ?? "N/A";
-        document.getElementById("pm10Val").textContent = current.pm10 ?? "N/A";
-        statusEl.textContent = `Updated for ${selectedCity} (${lat}, ${lon}) via Open-Meteo.`;
+        const cur = data.current || {};
+        const hourly = data.hourly || {};
+
+        const aqi = cur.us_aqi ?? (Array.isArray(hourly.us_aqi) ? hourly.us_aqi[0] : null);
+        const pm25 = cur.pm2_5 ?? (Array.isArray(hourly.pm2_5) ? hourly.pm2_5[0] : null);
+        const pm10 = cur.pm10 ?? (Array.isArray(hourly.pm10) ? hourly.pm10[0] : null);
+
+        document.getElementById("aqiVal").textContent = aqi !== null && aqi !== undefined ? Math.round(aqi) : "N/A";
+        document.getElementById("pm25Val").textContent = pm25 !== null && pm25 !== undefined ? Number(pm25).toFixed(1) : "N/A";
+        document.getElementById("pm10Val").textContent = pm10 !== null && pm10 !== undefined ? Number(pm10).toFixed(1) : "N/A";
+        statusEl.textContent = `Live reading for ${label} via Open-Meteo.`;
       } catch (err) {
-        statusEl.textContent = "Could not load live AQI right now. Check connection or try again.";
+        statusEl.textContent = `Unable to reach Open-Meteo (${err.message}). Check internet or ad-blocker settings.`;
       }
     }
 
@@ -654,7 +635,7 @@
     }
 
     calculateSolar();
-    fetchAqi();
+    fetchAqi(false);
   </script>
 </body>
 </html>
