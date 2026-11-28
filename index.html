@@ -434,7 +434,7 @@
           <div>
             <span class="card-badge">Solar PV Estimator</span>
             <h3>Solar Energy Calculation</h3>
-            <p class="tool-sub">Estimate daily generation, annual yield, and indicative CO&sub2; offset.</p>
+            <p class="tool-sub">Estimate daily generation, annual yield, and indicative CO<sub>2</sub> offset.</p>
           </div>
 
           <div class="form-grid">
@@ -462,7 +462,7 @@
               <span class="metric-value" id="annualKwh">7,300</span>
             </div>
             <div class="metric-box">
-              <span class="metric-label">Est. CO&sub2; (kg/yr)</span>
+              <span class="metric-label">Est. CO<sub>2</sub> (kg/yr)</span>
               <span class="metric-value" id="co2Kg">5,986</span>
             </div>
           </div>
@@ -474,7 +474,7 @@
             <p>
               <strong>Daily kWh</strong> = Capacity (kW) × Peak Sun Hours × Performance Ratio.<br />
               <strong>Annual kWh</strong> = Daily kWh × 365.<br />
-              <strong>Indicative CO&sub2; (kg/yr)</strong> = Annual kWh × 0.82 kg CO<sub>2</sub>/kWh.
+              <strong>Indicative CO<sub>2</sub> (kg/yr)</strong> = Annual kWh × 0.82 kg CO<sub>2</sub>/kWh.
             </p>
           </details>
         </div>
@@ -550,92 +550,4 @@
           alt="Position Green CSRD and ESRS Certificate for Kaif Qureshi"
         />
         <div class="cert-details">
-          <span class="card-badge">Position Green Academy</span>
-          <h3>CSRD & ESRS Certificate</h3>
-          <p>
-            Covers the Corporate Sustainability Reporting Directive (CSRD) and European Sustainability
-            Reporting Standards (ESRS), including regulatory context, reporting structure, and assurance basics.
-          </p>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./position-green-certificate-kaif-qureshi.png" target="_blank" rel="noopener">
-              Open Full Certificate
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>
-        Kaif Qureshi • Hosted on
-        <a href="https://kaifqureshi457-oss.github.io/Renewable-energy-portfolio/" target="_blank" rel="noopener">
-          GitHub Pages
-        </a>
-      </p>
-    </footer>
-  </div>
-
-  <script>
-    let selectedCity = "New Delhi";
-
-    function setLocation(cityName, lat, lon) {
-      selectedCity = cityName;
-      document.getElementById("latInput").value = lat;
-      document.getElementById("lonInput").value = lon;
-      fetchAqi(false);
-    }
-
-    async function fetchAqi(isManual) {
-      const lat = parseFloat(document.getElementById("latInput").value);
-      const lon = parseFloat(document.getElementById("lonInput").value);
-      const statusEl = document.getElementById("aqiStatus");
-      const label = isManual ? `Coordinates (${lat}, ${lon})` : `${selectedCity} (${lat}, ${lon})`;
-
-      if (Number.isNaN(lat) || Number.isNaN(lon)) {
-        statusEl.textContent = "Please enter valid latitude and longitude values.";
-        return;
-      }
-
-      statusEl.textContent = `Fetching live AQI for ${label}...`;
-
-      try {
-        const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}¤t=us_aqi,pm2_5,pm10&hourly=us_aqi,pm2_5,pm10&forecast_days=1&timezone=auto`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-
-        const cur = data.current || {};
-        const hourly = data.hourly || {};
-
-        const aqi = cur.us_aqi ?? (Array.isArray(hourly.us_aqi) ? hourly.us_aqi[0] : null);
-        const pm25 = cur.pm2_5 ?? (Array.isArray(hourly.pm2_5) ? hourly.pm2_5[0] : null);
-        const pm10 = cur.pm10 ?? (Array.isArray(hourly.pm10) ? hourly.pm10[0] : null);
-
-        document.getElementById("aqiVal").textContent = aqi !== null && aqi !== undefined ? Math.round(aqi) : "N/A";
-        document.getElementById("pm25Val").textContent = pm25 !== null && pm25 !== undefined ? Number(pm25).toFixed(1) : "N/A";
-        document.getElementById("pm10Val").textContent = pm10 !== null && pm10 !== undefined ? Number(pm10).toFixed(1) : "N/A";
-        statusEl.textContent = `Live reading for ${label} via Open-Meteo.`;
-      } catch (err) {
-        statusEl.textContent = `Unable to reach Open-Meteo (${err.message}). Check internet or ad-blocker settings.`;
-      }
-    }
-
-    function calculateSolar() {
-      const kw = parseFloat(document.getElementById("solarKw").value) || 0;
-      const sunHours = parseFloat(document.getElementById("sunHours").value) || 0;
-      const pr = parseFloat(document.getElementById("perfRatio").value) || 0;
-
-      const daily = kw * sunHours * pr;
-      const annual = daily * 365;
-      const co2 = annual * 0.82;
-
-      document.getElementById("dailyKwh").textContent = daily.toFixed(1);
-      document.getElementById("annualKwh").textContent = Math.round(annual).toLocaleString();
-      document.getElementById("co2Kg").textContent = Math.round(co2).toLocaleString();
-    }
-
-    calculateSolar();
-    fetchAqi(false);
-  </script>
-</body>
-</html>
+          <span class="card-badge">Position
