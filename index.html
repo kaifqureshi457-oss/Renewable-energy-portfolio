@@ -1,553 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaif Qureshi — Renewable Energy & Sustainability Portfolio</title>
-  <style>
-    :root {
-      --bg: #f6f8f7;
-      --surface: #ffffff;
-      --surface-alt: #eef3f0;
-      --text: #15201b;
-      --muted: #4b5d54;
-      --accent: #14532d;
-      --accent-hover: #166534;
-      --accent-soft: #dcfce7;
-      --border: #d7e2db;
-      --shadow: 0 8px 24px rgba(21, 32, 27, 0.06);
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 28px 16px 64px;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #14532d 0%, #1e3a2f 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 36px 32px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-
-    .tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      color: #ecfdf5;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: #e2ede7;
-      max-width: 780px;
-      font-size: 1.02rem;
-      margin-bottom: 22px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: #ffffff;
-      color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background: #f0fdf4;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--accent);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-alt);
-      border-color: var(--accent);
-    }
-
-    .btn-small {
-      padding: 7px 12px;
-      font-size: 0.84rem;
-    }
-
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-
-    .section-header {
-      margin-bottom: 18px;
-    }
-
-    .section-header h2 {
-      font-size: 1.35rem;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .tool-card, .card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .tool-card h3, .card h3 {
-      font-size: 1.12rem;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .tool-sub, .card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .card-badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .takeaway-list {
-      padding-left: 18px;
-      margin-top: 8px;
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-
-    .takeaway-list li {
-      margin-bottom: 5px;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .metric-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .metric-label {
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .metric-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .status-note {
-      font-size: 0.84rem;
-      color: var(--muted);
-      min-height: 20px;
-    }
-
-    details {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    summary {
-      font-weight: 600;
-      color: var(--accent);
-      cursor: pointer;
-    }
-
-    details p {
-      margin-top: 8px;
-      font-size: 0.86rem;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .cert-box {
-      display: grid;
-      grid-template-columns: minmax(220px, 320px) 1fr;
-      gap: 22px;
-      align-items: center;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .cert-box img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      display: block;
-    }
-
-    .cert-details h3 {
-      font-size: 1.12rem;
-      margin-bottom: 8px;
-    }
-
-    .cert-details p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 12px;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    @media (max-width: 720px) {
-      .hero, .section {
-        padding: 22px 18px;
-      }
-
-      .cert-box, .metrics {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaif Qureshi | Solar Energy & Sustainability Portfolio</title>
+<meta name="description" content="Interactive solar PV, carbon & sustainability analytics portfolio by Kaif Qureshi">
+<style>
+:root{--bg:#0f1720;--card:#17222e;--ink:#e8eef4;--mute:#9fb0c0;--acc:#f5b82e;--acc2:#3ecf8e;--line:#26364a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:#0f1720ee;border-bottom:1px solid var(--line)}
+.bar{max-width:1050px;margin:auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+nav a{margin-right:14px;text-decoration:none;color:var(--mute);font-size:14px}
+.toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.toggle button{background:none;border:0;color:var(--mute);padding:7px 14px;cursor:pointer;font-size:13px}
+.toggle button.on{background:var(--acc);color:#111;font-weight:600}
+main{max-width:1050px;margin:auto;padding:0 18px 60px}
+section{padding:36px 0 6px}
+h1{font-size:clamp(28px,5vw,44px);margin:.2em 0}
+h2{font-size:24px;margin:0 0 14px;border-left:4px solid var(--acc);padding-left:10px}
+.hero{padding:50px 0 10px}
+.tag{color:var(--acc2);font-weight:600;letter-spacing:.04em;font-size:13px;text-transform:uppercase}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:.1em 0 .3em;font-size:18px}
+.mute{color:var(--mute);font-size:14px}
+.btn{display:inline-block;background:var(--acc);color:#111;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;margin:8px 8px 0 0;border:0;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 3px}
+input,select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:#0f1720;color:var(--ink);font-size:15px}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.big{font-size:44px;font-weight:700;line-height:1}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;color:#111;font-weight:600;font-size:14px}
+.kpi{background:#0f1720;border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{font-size:19px;display:block}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:10px}
+ul{padding-left:20px;margin:6px 0}
+body[data-mode="job"] .sch,body[data-mode="sch"] .job{display:none}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--mute);font-size:13px}
+</style>
 </head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <span class="tag">Renewable Energy • Sustainability Management • Reporting</span>
-      <h1>Kaif Qureshi</h1>
-      <p>
-        Bachelor in Solar Energy graduate with data analysis experience and published work spanning carbon credits,
-        sustainability management, and urban air quality. Focused on clean energy systems, sustainability
-        reporting frameworks (CSRD & ESRS), and structured analytical workflows.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="#live-tools">Live AQI & Solar Calculator</a>
-        <a class="btn btn-secondary" href="#research">Research & Reports</a>
-        <a class="btn btn-secondary" href="./skills.pdf" target="_blank" rel="noopener">Skills PDF</a>
-        <a class="btn btn-secondary" href="https://github.com/kaifqureshi457-oss/Renewable-energy-portfolio" target="_blank" rel="noopener">GitHub Repo</a>
-      </div>
-    </header>
+<body data-mode="sch">
+<header><div class="bar">
+<nav><a href="#about">About</a><a href="#tools">Tools</a><a href="#research">Research</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></nav>
+<div class="toggle"><button id="b-sch" class="on" onclick="setMode('sch')">Erasmus Mundus</button><button id="b-job" onclick="setMode('job')">Career</button></div>
+</div></header>
+<main>
+<section class="hero" id="about">
+<div class="tag sch">Erasmus Mundus Scholarship Portfolio</div><div class="tag job">Career Portfolio</div>
+<h1>Kaif Qureshi</h1>
+<p class="sch">Bachelor in Solar Energy graduate (Jamia Millia Islamia) working on solar PV, carbon markets and rural energy access in India. I want to deepen my expertise in Europe and build a renewable energy and sustainability business in Germany or across Europe.</p>
+<p class="job">Solar energy graduate and data analyst with experience in solar PV, grid integration, carbon markets (CCP framework, MRV) and sustainability analytics. Seeking roles in renewable energy, carbon markets and sustainability data.</p>
+<a class="btn" href="#tools">Try the tools</a><a class="btn alt" href="#research">Read my research</a>
+</section>
 
-    <section class="section" id="live-tools">
-      <div class="section-header">
-        <h2>Interactive Analytics</h2>
-        <p>Live urban air quality monitoring and solar PV generation estimation.</p>
-      </div>
+<section class="sch"><h2>Academic Motivation</h2><div class="grid">
+<div class="card"><h3>Background</h3><p class="mute">Bachelor in Solar Energy (Faculty of Natural Sciences, Dept. of Physics, JMI) with mathematics and entrepreneurship coursework.</p></div>
+<div class="card"><h3>Research focus</h3><p class="mute">Carbon credit financing for rural solar microgrids and urban air quality governance across five global cities (SSRN preprints).</p></div>
+<div class="card"><h3>Why Europe</h3><p class="mute">Europe leads on energy transition policy, grid integration and sustainability reporting. I want to bring that knowledge back to scalable clean energy enterprises.</p></div>
+</div></section>
+<section class="job"><h2>Experience &amp; Skills</h2><div class="grid">
+<div class="card"><h3>Data Analyst Associate, Quarks (Noida)</h3><p class="mute">Data analysis and reporting.</p></div>
+<div class="card"><h3>Solar Intern, JMI Solar Research Unit</h3><p class="mute">Hands-on solar PV research.</p></div>
+<div class="card"><h3>Core skills</h3><ul class="mute"><li>Solar PV &amp; grid integration</li><li>Carbon markets, CCP, MRV</li><li>Python and data analysis</li></ul></div>
+</div></section>
 
-      <div class="grid-2">
-        <!-- LIVE AQI MODULE -->
-        <div class="tool-card">
-          <div>
-            <span class="card-badge">Urban Air Quality</span>
-            <h3>Live AQI & Particulates</h3>
-            <p class="tool-sub">Track current air quality in New Delhi or compare European benchmarks.</p>
-          </div>
+<section id="tools">
+<h2>Interactive Tools</h2>
+<p class="mute">Both tools run fully in your browser. No server, no API and no internet connection needed.</p>
+<div class="grid">
 
-          <div class="presets">
-            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('New Delhi', 28.6139, 77.2090)">New Delhi</button>
-            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Berlin', 52.5200, 13.4050)">Berlin</button>
-            <button type="button" class="btn btn-outline btn-small" onclick="setLocation('Paris', 48.8566, 2.3522)">Paris</button>
-          </div>
+<div class="card">
+<h3>Solar Energy &amp; Carbon Payback Calculator</h3>
+<div class="row">
+<div><label>System size (kW)</label><input id="kw" type="number" value="5" step="0.5" min="0.1"></div>
+<div><label>Peak sun hours/day</label><input id="psh" type="number" value="5" step="0.1"></div>
+<div><label>Performance ratio</label><input id="pr" type="number" value="0.8" step="0.01"></div>
+<div><label>Cost (₹/kW)</label><input id="cpk" type="number" value="70000" step="1000"></div>
+<div><label>Tariff (₹/kWh)</label><input id="tar" type="number" value="7" step="0.5"></div>
+<div><label>Grid CO₂ (kg/kWh)</label><input id="ef" type="number" value="0.82" step="0.01"></div>
+</div>
+<button class="btn" onclick="solar()">Calculate</button>
+<div class="row" id="sOut" style="margin-top:10px"></div>
+<p class="mute">With carbon credits: payback is scaled to 45–55% of baseline, based on the reduction from roughly 8–10 years to 4–5 years in my SSRN preprint on CCP-labelled credits for rural solar microgrids. It is a directional estimate, not a project quote. All inputs are editable assumptions.</p>
+</div>
 
-          <div class="form-grid">
-            <div>
-              <label for="latInput">Latitude</label>
-              <input id="latInput" type="number" step="0.0001" value="28.6139" />
-            </div>
-            <div>
-              <label for="lonInput">Longitude</label>
-              <input id="lonInput" type="number" step="0.0001" value="77.2090" />
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button type="button" class="btn btn-outline btn-small" style="width:100%;" onclick="fetchAqi(true)">Update</button>
-            </div>
-          </div>
+<div class="card">
+<h3>AQI Calculator</h3>
+<p class="mute">Enter pollutant readings to get the AQI. The higher of the two sub-indices is the AQI.</p>
+<label>Standard</label>
+<select id="std"><option value="cpcb">India CPCB (24-hour)</option><option value="epa">US EPA (24-hour)</option></select>
+<div class="row">
+<div><label>PM2.5 (µg/m³)</label><input id="a25" type="number" value="85" min="0" step="0.1"></div>
+<div><label>PM10 (µg/m³)</label><input id="a10" type="number" value="160" min="0" step="1"></div>
+</div>
+<button class="btn" onclick="aqi()">Calculate AQI</button>
+<div style="margin-top:12px"><span class="big" id="aV">--</span> <span class="pill" id="aC">--</span></div>
+<p class="mute" id="aN"></p>
+<p class="mute">Uses the published breakpoint tables for each standard. This is a calculator for readings you enter, not a live feed.</p>
+</div>
+</div>
+</section>
 
-          <div class="metrics">
-            <div class="metric-box">
-              <span class="metric-label">US AQI</span>
-              <span class="metric-value" id="aqiVal">--</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">PM2.5 (μg/m³)</span>
-              <span class="metric-value" id="pm25Val">--</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">PM10 (μg/m³)</span>
-              <span class="metric-value" id="pm10Val">--</span>
-            </div>
-          </div>
+<section id="research"><h2>Research Reports</h2><div class="grid">
+<div class="card"><h3>Carbon Credits &amp; Rural Solar Microgrids</h3><p class="mute">SSRN preprint (not peer-reviewed). Models how CCP-labelled carbon revenue makes rural microgrids viable.</p>
+<a class="btn" href="carbon_credits_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="carbon_credits_report.pdf" download>Download</a></div>
+<div class="card"><h3>Urban Air Quality Governance: Five Global Cities</h3><p class="mute">SSRN preprint (not peer-reviewed). Explores how governance capacity shapes air quality recovery.</p>
+<a class="btn" href="kaif_qureshi_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="kaif_qureshi_report.pdf" download>Download</a></div>
+</div></section>
 
-          <p class="status-note" id="aqiStatus">Loading New Delhi air quality...</p>
+<section id="certs"><h2>Certificates &amp; Experience</h2><div class="card">
+<p class="mute">Certificates and experience documents in one PDF.</p>
+<a class="btn" href="certificates%20experiecnces.pdf" target="_blank" rel="noopener">Open PDF</a>
+<button class="btn alt" onclick="document.getElementById('cb').innerHTML='<iframe src=&quot;certificates%20experiecnces.pdf&quot; title=&quot;Certificates&quot;></iframe>';this.remove()">Preview here</button>
+<div id="cb"></div></div></section>
 
-          <details>
-            <summary>Data Source & Context</summary>
-            <p>
-              Fetches live atmospheric composition data (US AQI, PM2.5, PM10) via the Open-Meteo Air Quality API,
-              connecting directly to my longitudinal urban air quality governance research.
-            </p>
-          </details>
-        </div>
+<section id="contact"><h2>Contact</h2><div class="card">
+<a class="btn" href="mailto:YOUR_EMAIL@example.com">Email</a>
+<a class="btn alt" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn alt" href="https://github.com/kaifqureshi457-oss" target="_blank" rel="noopener">GitHub</a>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> Kaif Qureshi</footer>
 
-        <!-- SOLAR ENERGY CALCULATOR MODULE -->
-        <div class="tool-card">
-          <div>
-            <span class="card-badge">Solar PV Estimator</span>
-            <h3>Solar Energy Calculation</h3>
-            <p class="tool-sub">Estimate daily generation, annual yield, and indicative CO<sub>2</sub> offset.</p>
-          </div>
+<script>
+const $=id=>document.getElementById(id);
+function setMode(m){document.body.dataset.mode=m;$('b-sch').classList.toggle('on',m==='sch');$('b-job').classList.toggle('on',m==='job');history.replaceState(null,'',m==='job'?'#career':'#scholarship')}
+if(location.hash==='#career')setMode('job');
+$('yr').textContent=new Date().getFullYear();
+const kv=(a,b)=>'<div class="kpi"><span class="mute">'+a+'</span><b>'+b+'</b></div>';
 
-          <div class="form-grid">
-            <div>
-              <label for="solarKw">Capacity (kW)</label>
-              <input id="solarKw" type="number" min="0.1" step="0.5" value="5" oninput="calculateSolar()" />
-            </div>
-            <div>
-              <label for="sunHours">Sun Hours / Day</label>
-              <input id="sunHours" type="number" min="1" max="12" step="0.5" value="5.0" oninput="calculateSolar()" />
-            </div>
-            <div>
-              <label for="perfRatio">Perf. Ratio (0–1)</label>
-              <input id="perfRatio" type="number" min="0.4" max="1.0" step="0.01" value="0.80" oninput="calculateSolar()" />
-            </div>
-          </div>
+function solar(){
+  const kw=+$('kw').value,psh=+$('psh').value,pr=+$('pr').value,cpk=+$('cpk').value,t=+$('tar').value,ef=+$('ef').value;
+  if(!(kw>0&&psh>0&&pr>0&&t>0)){$('sOut').innerHTML='<p class="mute">Please enter valid values.</p>';return}
+  const d=kw*psh*pr,y=d*365,sav=y*t,cost=kw*cpk,pb=cost/sav,co2=y*ef;
+  const f=n=>Math.round(n).toLocaleString('en-IN');
+  $('sOut').innerHTML=kv('Daily output',d.toFixed(1)+' kWh')+kv('Yearly output',f(y)+' kWh')+kv('Yearly savings','₹'+f(sav))+
+   kv('System cost','₹'+f(cost))+kv('Payback (no credits)',pb.toFixed(1)+' yrs')+kv('Payback with credits (est.)',(pb*.45).toFixed(1)+'–'+(pb*.55).toFixed(1)+' yrs')+
+   kv('CO₂ avoided / yr',f(co2)+' kg');
+}
+solar();
 
-          <div class="metrics">
-            <div class="metric-box">
-              <span class="metric-label">Daily (kWh)</span>
-              <span class="metric-value" id="dailyKwh">20.0</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">Annual (kWh)</span>
-              <span class="metric-value" id="annualKwh">7,300</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">Est. CO<sub>2</sub> (kg/yr)</span>
-              <span class="metric-value" id="co2Kg">5,986</span>
-            </div>
-          </div>
-
-          <p class="status-note">Default 5 kW setup reflects small-scale grid-connected solar PV sizing.</p>
-
-          <details>
-            <summary>Formula & Assumptions</summary>
-            <p>
-              <strong>Daily kWh</strong> = Capacity (kW) × Peak Sun Hours × Performance Ratio.<br />
-              <strong>Annual kWh</strong> = Daily kWh × 365.<br />
-              <strong>Indicative CO<sub>2</sub> (kg/yr)</strong> = Annual kWh × 0.82 kg CO<sub>2</sub>/kWh.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="research">
-      <div class="section-header">
-        <h2>Research Reports & Portfolio Files</h2>
-        <p>Key findings and direct PDF access for my research and analytical work.</p>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <div>
-            <span class="card-badge">Sustainability & Carbon Markets</span>
-            <h3>Carbon Credits & Sustainability Management Report</h3>
-            <p>Published on Elsevier-SSRN and Academia.edu; hosted here for quick review.</p>
-            <ul class="takeaway-list">
-              <li><strong>Focus:</strong> How carbon credits and sustainability management practices fit into corporate climate strategies.</li>
-              <li><strong>Takeaway:</strong> Credible reporting and clear governance matter alongside offset or reduction targets.</li>
-              <li><strong>Relevance:</strong> Connects clean energy and sustainability frameworks to business and policy decisions.</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./carbon_credits_report.pdf" target="_blank" rel="noopener">View PDF</a>
-            <a class="btn btn-outline" href="./carbon_credits_report.pdf" download>Download</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="card-badge">Research & Governance</span>
-            <h3>Research & Portfolio Report (Air Quality & Energy)</h3>
-            <p>Includes work on urban air quality transitions (2018–2022, published on CERN-Zenodo/SSRN/Academia.edu) and clean energy context.</p>
-            <ul class="takeaway-list">
-              <li><strong>Focus:</strong> Long-term air quality patterns, governance capacity, and practical clean energy deployment context.</li>
-              <li><strong>Takeaway:</strong> Structured data tracking helps link environmental indicators to policy and management actions.</li>
-              <li><strong>Relevance:</strong> Shows end-to-end research organization from raw data to clear written findings.</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./kaif_qureshi_report.pdf" target="_blank" rel="noopener">View PDF</a>
-            <a class="btn btn-outline" href="./kaif_qureshi_report.pdf" download>Download</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="card-badge">Capabilities & Tools</span>
-            <h3>Skills & Experience Overview</h3>
-            <p>Summarizes my background across solar energy, data analysis, reporting workflows, and sustainability topics.</p>
-            <ul class="takeaway-list">
-              <li><strong>Background:</strong> Bachelor in Solar Energy (7.43 CGPA) + 5-month Data Analyst internship + AutoCAD 5kW solar PV design.</li>
-              <li><strong>Tools:</strong> Structured datasets, dashboards/reporting automation, CSRD/ESRS concepts, and AI-assisted web/reporting builds.</li>
-            </ul>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-outline" href="./skills.pdf" target="_blank" rel="noopener">View Skills PDF</a>
-            <a class="btn btn-outline" href="./skills.pdf" download>Download</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="credentials">
-      <div class="section-header">
-        <h2>Certifications & Training</h2>
-        <p>Supporting coursework aligned with European sustainability reporting standards.</p>
-      </div>
-      <div class="cert-box">
-        <img
-          src="./position-green-certificate-kaif-qureshi.png"
-          alt="Position Green CSRD and ESRS Certificate for Kaif Qureshi"
-        />
-        <div class="cert-details">
-          <span class="card-badge">Position
+/* [conc low, conc high, index low, index high] */
+const BP={
+ cpcb:{p25:[[0,30,0,50],[30,60,51,100],[60,90,101,200],[90,120,201,300],[120,250,301,400],[250,500,401,500]],
+       p10:[[0,50,0,50],[50,100,51,100],[100,250,101,200],[250,350,201,300],[350,430,301,400],[430,600,401,500]],
+       cat:[[50,'Good','#3ecf8e'],[100,'Satisfactory','#a8d83e'],[200,'Moderate','#f5d02e'],[300,'Poor','#f59e2e'],[400,'Very poor','#f55a4e'],[500,'Severe','#a0344a']]},
+ epa:{p25:[[0,9,0,50],[9.1,35.4,51,100],[35.5,55.4,101,150],[55.5,125.4,151,200],[125.5,225.4,201,300],[225.5,325.4,301,500]],
+      p10:[[0,54,0,50],[55,154,51,100],[155,254,101,150],[255,354,151,200],[355,424,201,300],[425,604,301,500]],
+      cat:[[50,'Good','#3ecf8e'],[100,'Moderate','#f5d02e'],[150,'Unhealthy for sensitive groups','#f59e2e'],[200,'Unhealthy','#f55a4e'],[300,'Very unhealthy','#b06bd6'],[500,'Hazardous','#a0344a']]}
+};
+function sub(c,tbl){
+  const top=tbl[tbl.length-1];
+  if(c>=top[1])return top[3];
+  for(const [cl,ch,il,ih] of tbl)if(c<=ch)return Math.round((ih-il)/(ch-cl)*(Math.max(c,cl)-cl)+il);
+}
+function aqi(){
+  const s=BP[$('std').value],a=+$('a25').value,b=+$('a10').value;
+  if(!(a>=0&&b>=0)){$('aN').textContent='Please enter valid values.';return}
+  const i25=sub(a,s.p25),i10=sub(b,s.p10),v=Math.max(i25,i10);
+  const c=s.cat.find(x=>v<=x[0])||s.cat[s.cat.length-1];
+  $('aV').textContent=v;$('aC').textContent=c[1];$('aC').style.background=c[2];
+  $('aN').textContent='PM2.5 sub-index: '+i25+' | PM10 sub-index: '+i10+' | Main pollutant: '+(i25>=i10?'PM2.5':'PM10');
+}
+aqi();
+</script>
+</body>
+</html>
