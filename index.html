@@ -37,30 +37,26 @@ input,select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--lin
 .kpi b{font-size:19px;display:block}
 iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:10px}
 ul{padding-left:20px;margin:6px 0}
-body[data-mode="job"] .sch,body[data-mode="sch"] .job{display:none}
 footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--mute);font-size:13px}
 </style>
 </head>
-<body data-mode="sch">
+<body>
 <header><div class="bar">
 <nav><a href="#about">About</a><a href="#tools">Tools</a><a href="#research">Research</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></nav>
-<div class="toggle"><button id="b-sch" class="on" onclick="setMode('sch')">Erasmus Mundus</button><button id="b-job" onclick="setMode('job')">Career</button></div>
 </div></header>
 <main>
 <section class="hero" id="about">
-<div class="tag sch">Erasmus Mundus Scholarship Portfolio</div><div class="tag job">Career Portfolio</div>
+<div class="tag">Solar Energy &amp; Sustainability Portfolio</div>
 <h1>Kaif Qureshi</h1>
-<p class="sch">Bachelor in Solar Energy graduate (Jamia Millia Islamia) working on solar PV, carbon markets and rural energy access in India. I want to deepen my expertise in Europe and build a renewable energy and sustainability business in Germany or across Europe.</p>
-<p class="job">Solar energy graduate and data analyst with experience in solar PV, grid integration, carbon markets (CCP framework, MRV) and sustainability analytics. Seeking roles in renewable energy, carbon markets and sustainability data.</p>
+<p>Bachelor in Solar Energy graduate (Jamia Millia Islamia) and data analyst working on solar PV, grid integration, carbon markets (CCP framework, MRV) and rural energy access in India. I want to build a renewable energy and sustainability business in Germany or across Europe.</p>
 <a class="btn" href="#tools">Try the tools</a><a class="btn alt" href="#research">Read my research</a>
 </section>
 
-<section class="sch"><h2>Academic Motivation</h2><div class="grid">
+<section><h2>Profile</h2><div class="grid">
 <div class="card"><h3>Background</h3><p class="mute">Bachelor in Solar Energy (Faculty of Natural Sciences, Dept. of Physics, JMI) with mathematics and entrepreneurship coursework.</p></div>
 <div class="card"><h3>Research focus</h3><p class="mute">Carbon credit financing for rural solar microgrids and urban air quality governance across five global cities (SSRN preprints).</p></div>
-<div class="card"><h3>Why Europe</h3><p class="mute">Europe leads on energy transition policy, grid integration and sustainability reporting. I want to bring that knowledge back to scalable clean energy enterprises.</p></div>
-</div></section>
-<section class="job"><h2>Experience &amp; Skills</h2><div class="grid">
+<div class="card"><h3>Goal</h3><p class="mute">Europe leads on energy transition policy, grid integration and sustainability reporting. I want to bring that knowledge back to scalable clean energy enterprises.</p></div>
+
 <div class="card"><h3>Data Analyst Associate, Quarks (Noida)</h3><p class="mute">Data analysis and reporting.</p></div>
 <div class="card"><h3>Solar Intern, JMI Solar Research Unit</h3><p class="mute">Hands-on solar PV research.</p></div>
 <div class="card"><h3>Core skills</h3><ul class="mute"><li>Solar PV &amp; grid integration</li><li>Carbon markets, CCP, MRV</li><li>Python and data analysis</li></ul></div>
@@ -117,7 +113,7 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 <div id="cb"></div></div></section>
 
 <section id="contact"><h2>Contact</h2><div class="card">
-<a class="btn" href="mailto:YOUR_EMAIL@example.com">Email</a>
+<a class="btn" href="mailto:kaifqureshi457@gmail.com">Email</a>
 <a class="btn alt" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
 <a class="btn alt" href="https://github.com/kaifqureshi457-oss" target="_blank" rel="noopener">GitHub</a>
 </div></section>
@@ -126,8 +122,6 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 
 <script>
 const $=id=>document.getElementById(id);
-function setMode(m){document.body.dataset.mode=m;$('b-sch').classList.toggle('on',m==='sch');$('b-job').classList.toggle('on',m==='job');history.replaceState(null,'',m==='job'?'#career':'#scholarship')}
-if(location.hash==='#career')setMode('job');
 $('yr').textContent=new Date().getFullYear();
 const kv=(a,b)=>'<div class="kpi"><span class="mute">'+a+'</span><b>'+b+'</b></div>';
 
@@ -140,6 +134,7 @@ function solar(){
    kv('System cost','₹'+f(cost))+kv('Payback (no credits)',pb.toFixed(1)+' yrs')+kv('Payback with credits (est.)',(pb*.45).toFixed(1)+'–'+(pb*.55).toFixed(1)+' yrs')+
    kv('CO₂ avoided / yr',f(co2)+' kg');
 }
+document.querySelectorAll('#kw,#psh,#pr,#cpk,#tar,#ef').forEach(e=>e.addEventListener('input',solar));
 solar();
 
 /* [conc low, conc high, index low, index high] */
@@ -164,6 +159,7 @@ function aqi(){
   $('aV').textContent=v;$('aC').textContent=c[1];$('aC').style.background=c[2];
   $('aN').textContent='PM2.5 sub-index: '+i25+' | PM10 sub-index: '+i10+' | Main pollutant: '+(i25>=i10?'PM2.5':'PM10');
 }
+document.querySelectorAll('#std,#a25,#a10').forEach(e=>e.addEventListener('input',aqi));
 aqi();
 </script>
 </body>
