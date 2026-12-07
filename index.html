@@ -38,6 +38,14 @@ input,select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--lin
 iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:10px}
 ul{padding-left:20px;margin:6px 0}
 footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--mute);font-size:13px}
+.wide{grid-column:1/-1}
+.tblwrap{overflow-x:auto;margin-top:12px}
+table.sc{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+table.sc th,table.sc td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc tr.key td{font-weight:700;color:var(--acc)}
+.warn{color:var(--acc);font-size:14px}
+.links a{margin-right:14px;font-size:14px}
 </style>
 </head>
 <body>
@@ -49,17 +57,22 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 <div class="tag">Solar Energy &amp; Sustainability Portfolio</div>
 <h1>Kaif Qureshi</h1>
 <p>Bachelor in Solar Energy graduate (Jamia Millia Islamia) and data analyst working on solar PV, grid integration, carbon markets (CCP framework, MRV) and rural energy access in India. I want to build a renewable energy and sustainability business in Germany or across Europe.</p>
-<a class="btn" href="#tools">Try the tools</a><a class="btn alt" href="#research">Read my research</a>
+<p class="mute">Open to remote or on-site roles in solar and renewable project work, carbon markets and MRV, ESG and sustainability reporting, and energy data analysis.</p>
+<a class="btn" href="#tools">Try the tools</a><a class="btn alt" href="#research">Read my research</a><a class="btn alt" href="#contact">Contact me</a>
 </section>
 
 <section><h2>Profile</h2><div class="grid">
 <div class="card"><h3>Background</h3><p class="mute">Bachelor in Solar Energy (Faculty of Natural Sciences, Dept. of Physics, JMI) with mathematics and entrepreneurship coursework.</p></div>
-<div class="card"><h3>Research focus</h3><p class="mute">Carbon credit financing for rural solar microgrids and urban air quality governance across five global cities (SSRN preprints).</p></div>
+<div class="card"><h3>Research focus</h3><p class="mute">Carbon credit financing for rural solar microgrids and urban air quality governance across five global cities (preprints, not peer-reviewed).</p></div>
 <div class="card"><h3>Goal</h3><p class="mute">Europe leads on energy transition policy, grid integration and sustainability reporting. I want to bring that knowledge back to scalable clean energy enterprises.</p></div>
 
-<div class="card"><h3>Data Analyst Associate, Quarks (Noida)</h3><p class="mute">Data analysis and reporting.</p></div>
-<div class="card"><h3>Solar Intern, JMI Solar Research Unit</h3><p class="mute">Hands-on solar PV research.</p></div>
-<div class="card"><h3>Core skills</h3><ul class="mute"><li>Solar PV &amp; grid integration</li><li>Carbon markets, CCP, MRV</li><li>Python and data analysis</li></ul></div>
+<div class="card"><h3>Data Analyst Associate, Quarks (Noida)</h3>
+<p class="mute">May 2025 to Sep 2025</p>
+<ul class="mute"><li>Extracted, cleaned and validated datasets for business reporting</li><li>Automated recurring reports, reducing manual work</li><li>Built dashboards and summaries for senior management</li></ul></div>
+<div class="card"><h3>Solar Intern, JMI Solar Research Unit</h3>
+<p class="mute">Jul 2023 to Jul 2024</p>
+<ul class="mute"><li>Designed a 5 kW grid-tied solar PV system in AutoCAD (site assessment, component selection, layout, documentation)</li><li>Contributed to the techno-commercial analysis of JMI's 2.5 MWp solar plant</li><li>Hands-on work with PV installation, configuration and performance optimisation</li></ul></div>
+<div class="card"><h3>Core skills</h3><ul class="mute"><li>Solar PV design &amp; grid integration</li><li>Carbon markets, CCP, MRV</li><li>Python, data analysis and dashboards</li><li>CSRD/ESRS sustainability reporting</li></ul></div>
 </div></section>
 
 <section id="tools">
@@ -67,19 +80,31 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 <p class="mute">Enter your own values below and the results update instantly. Both calculators are built with HTML and JavaScript.</p>
 <div class="grid">
 
-<div class="card">
+<div class="card wide">
 <h3>Solar Energy &amp; Carbon Payback Calculator</h3>
+<p class="mute">Fetch the yearly solar yield for any location (PVGIS, with NASA POWER as backup), then see payback with and without carbon credits. Carbon income is credit price minus verification (MRV) cost.</p>
 <div class="row">
-<div><label>System size (kW)</label><input id="kw" type="number" value="5" step="0.5" min="0.1"></div>
-<div><label>Peak sun hours/day</label><input id="psh" type="number" value="5" step="0.1"></div>
-<div><label>Performance ratio</label><input id="pr" type="number" value="0.8" step="0.01"></div>
+<div><label>Latitude</label><input id="lat" type="number" value="28.56" step="any"></div>
+<div><label>Longitude</label><input id="lon" type="number" value="77.28" step="any"></div>
+</div>
+<button class="btn alt" id="fetchY" type="button">Get yearly solar yield for this location</button>
+<span class="mute" id="yStatus" role="status" aria-live="polite"></span>
+<div class="row">
+<div><label>System size (kW)</label><input id="kw" type="number" value="100" step="0.5" min="0.1"></div>
+<div><label>Yearly yield (kWh per kW)</label><input id="yld" type="number" value="1450" step="1" min="1"></div>
 <div><label>Cost (₹/kW)</label><input id="cpk" type="number" value="70000" step="1000"></div>
 <div><label>Tariff (₹/kWh)</label><input id="tar" type="number" value="7" step="0.5"></div>
 <div><label>Grid CO₂ (kg/kWh)</label><input id="ef" type="number" value="0.82" step="0.01"></div>
+<div><label>USD to INR</label><input id="fx" type="number" value="85" step="0.5"></div>
+<div><label>Credit price low (USD/tCO₂)</label><input id="p1" type="number" value="5" step="0.5" min="0"></div>
+<div><label>Credit price medium (USD/tCO₂)</label><input id="p2" type="number" value="10" step="0.5" min="0"></div>
+<div><label>Credit price high (USD/tCO₂)</label><input id="p3" type="number" value="20" step="0.5" min="0"></div>
+<div><label>MRV cost (₹/year)</label><input id="mrv" type="number" value="40000" step="1000" min="0"></div>
 </div>
 <button class="btn" onclick="solar()">Calculate</button>
 <div class="row" id="sOut" style="margin-top:10px"></div>
-<p class="mute">With carbon credits: payback is scaled to 45–55% of baseline, based on the reduction from roughly 8–10 years to 4–5 years in my SSRN preprint on CCP-labelled credits for rural solar microgrids. It is a directional estimate, not a project quote. All inputs are editable assumptions.</p>
+<div class="tblwrap" id="sTbl"></div>
+<p class="mute">Method: energy = size × yearly yield. CO₂ avoided = energy × grid factor. Credit income = CO₂ avoided × price × exchange rate. Net carbon income = credit income minus MRV cost (counted as zero if negative). Payback = capital cost ÷ yearly benefit. This is a directional estimate, not a project quote or a credit issuance. All inputs are editable assumptions; the prices, exchange rate and grid factor shown are examples, so check current values. If you have no location data, yearly yield = peak sun hours × 365 × performance ratio.</p>
 </div>
 
 <div class="card">
@@ -100,19 +125,24 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 </section>
 
 <section id="research"><h2>Research Reports</h2><div class="grid">
-<div class="card"><h3>Carbon Credits &amp; Rural Solar Microgrids</h3><p class="mute">SSRN preprint (not peer-reviewed). Models how CCP-labelled carbon revenue makes rural microgrids viable.</p>
-<a class="btn" href="carbon_credits_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="carbon_credits_report.pdf" download>Download</a></div>
-<div class="card"><h3>Urban Air Quality Governance: Five Global Cities</h3><p class="mute">SSRN preprint (not peer-reviewed). Explores how governance capacity shapes air quality recovery.</p>
-<a class="btn" href="kaif_qureshi_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="kaif_qureshi_report.pdf" download>Download</a></div>
+<div class="card"><h3>Carbon Credits &amp; Rural Solar Microgrids</h3><p class="mute">Preprint (not peer-reviewed). Models how CCP-labelled carbon revenue makes rural microgrids viable.</p>
+<a class="btn" href="carbon_credits_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="carbon_credits_report.pdf" download>Download</a>
+<p class="links"><a href="https://doi.org/10.2139/ssrn.6703118" target="_blank" rel="noopener">SSRN page (DOI)</a></p>
+</div>
+<div class="card"><h3>Urban Air Quality Governance: Five Global Cities</h3><p class="mute">Preprint (not peer-reviewed). Explores how governance capacity shapes air quality recovery.</p>
+<a class="btn" href="kaif_qureshi_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="kaif_qureshi_report.pdf" download>Download</a>
+<p class="links"><a href="https://doi.org/10.2139/ssrn.6339520" target="_blank" rel="noopener">SSRN page (DOI)</a></p>
+</div>
 </div></section>
 
 <section id="certs"><h2>Certificates &amp; Experience</h2><div class="card">
-<p class="mute">Certificates and experience documents in one PDF.</p>
+<p class="mute">Certification: CSRD/ESRS. Certificates and experience documents are in one PDF.</p>
 <a class="btn" href="certificates%20experiecnces.pdf" target="_blank" rel="noopener">Open PDF</a>
 <button class="btn alt" onclick="document.getElementById('cb').innerHTML='<iframe src=&quot;certificates%20experiecnces.pdf&quot; title=&quot;Certificates&quot;></iframe>';this.remove()">Preview here</button>
 <div id="cb"></div></div></section>
 
 <section id="contact"><h2>Contact</h2><div class="card">
+<p class="mute">Email me about roles, collaboration or questions on my research and tools.</p>
 <a class="btn" href="mailto:kaifqureshi457@gmail.com">Email</a>
 <a class="btn alt" href="https://www.linkedin.com/in/kaif-qureshi-b22522311/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="btn alt" href="https://github.com/kaifqureshi457-oss" target="_blank" rel="noopener">GitHub</a>
@@ -124,17 +154,58 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var
 const $=id=>document.getElementById(id);
 $('yr').textContent=new Date().getFullYear();
 const kv=(a,b)=>'<div class="kpi"><span class="mute">'+a+'</span><b>'+b+'</b></div>';
+const fmt=(n,d)=>n.toLocaleString('en-IN',{maximumFractionDigits:d===undefined?0:d});
 
-function solar(){
-  const kw=+$('kw').value,psh=+$('psh').value,pr=+$('pr').value,cpk=+$('cpk').value,t=+$('tar').value,ef=+$('ef').value;
-  if(!(kw>0&&psh>0&&pr>0&&t>0)){$('sOut').innerHTML='<p class="mute">Please enter valid values.</p>';return}
-  const d=kw*psh*pr,y=d*365,sav=y*t,cost=kw*cpk,pb=cost/sav,co2=y*ef;
-  const f=n=>Math.round(n).toLocaleString('en-IN');
-  $('sOut').innerHTML=kv('Daily output',d.toFixed(1)+' kWh')+kv('Yearly output',f(y)+' kWh')+kv('Yearly savings','₹'+f(sav))+
-   kv('System cost','₹'+f(cost))+kv('Payback (no credits)',pb.toFixed(1)+' yrs')+kv('Payback with credits (est.)',(pb*.45).toFixed(1)+'–'+(pb*.55).toFixed(1)+' yrs')+
-   kv('CO₂ avoided / yr',f(co2)+' kg');
+/* ---------- Solar yield: PVGIS first, NASA POWER as backup ---------- */
+function getJSON(url){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  return fetch(url,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
 }
-document.querySelectorAll('#kw,#psh,#pr,#cpk,#tar,#ef').forEach(e=>e.addEventListener('input',solar));
+function fromPVGIS(lat,lon){
+  return getJSON('https://re.jrc.ec.europa.eu/api/v5_2/PVcalc?lat='+lat+'&lon='+lon+'&peakpower=1&loss=14&optimalangles=1&outputformat=json')
+   .then(j=>{const e=j&&j.outputs&&j.outputs.totals&&j.outputs.totals.fixed&&j.outputs.totals.fixed.E_y;
+     if(!e)throw new Error('no yield');return{v:e,s:'PVGIS (1 kWp, 14% losses, optimal tilt)'}});
+}
+function fromNASA(lat,lon){
+  return getJSON('https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude='+lon+'&latitude='+lat+'&format=JSON')
+   .then(j=>{const g=j&&j.properties&&j.properties.parameter&&j.properties.parameter.ALLSKY_SFC_SW_DWN&&j.properties.parameter.ALLSKY_SFC_SW_DWN.ANN;
+     if(!(g>0))throw new Error('no data');return{v:g*365*0.75,s:'NASA POWER (average sun hours × 365 × assumed performance ratio 0.75)'}});
+}
+$('fetchY').addEventListener('click',()=>{
+  const lat=+$('lat').value,lon=+$('lon').value,st=$('yStatus');
+  if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){st.textContent=' Enter a valid latitude (-90 to 90) and longitude (-180 to 180).';return}
+  st.textContent=' Fetching solar data…';
+  fromPVGIS(lat,lon)
+   .catch(()=>{st.textContent=' PVGIS did not respond. Trying NASA POWER…';return fromNASA(lat,lon)})
+   .then(r=>{$('yld').value=Math.round(r.v);st.textContent=' Yield set to '+fmt(r.v)+' kWh per kW per year. Source: '+r.s+'.';solar()})
+   .catch(()=>{st.textContent=' Could not fetch solar data. Type the yearly yield by hand (peak sun hours × 365 × performance ratio).'});
+});
+
+/* ---------- Payback with real carbon income (no fixed 45-55% rule) ---------- */
+function solar(){
+  const kw=+$('kw').value,y=+$('yld').value,cpk=+$('cpk').value,t=+$('tar').value,ef=+$('ef').value,fx=+$('fx').value,mrv=+$('mrv').value;
+  const pr=[+$('p1').value,+$('p2').value,+$('p3').value];
+  const nums=[kw,y,cpk,t,ef,fx,mrv].concat(pr);
+  if(nums.some(v=>!isFinite(v)||v<0)||!(kw>0&&y>0&&t>0)){$('sOut').innerHTML='<p class="mute">Please enter valid values.</p>';$('sTbl').innerHTML='';return}
+  const kwh=kw*y,tco2=kwh*ef/1000,capex=kw*cpk,sav=kwh*t;
+  $('sOut').innerHTML=kv('Yearly output',fmt(kwh)+' kWh')+kv('CO₂ avoided / yr',fmt(tco2,1)+' t')+kv('Yearly savings','₹'+fmt(sav))+kv('System cost','₹'+fmt(capex));
+  const sc=[{n:'No credits',p:0}].concat(pr.map((p,i)=>({n:['Low','Medium','High'][i]+' ($'+p+'/t)',p:p})));
+  sc.forEach(s=>{
+    s.inc=s.p?tco2*s.p*fx:0; s.mrv=s.p?mrv:0; s.net=s.p?s.inc-mrv:0;
+    s.ben=sav+Math.max(0,s.net); s.pb=s.ben>0?capex/s.ben:null;
+  });
+  const row=(l,f,c)=>'<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td>'+sc.map(s=>'<td>'+f(s)+'</td>').join('')+'</tr>';
+  let h='<table class="sc"><thead><tr><th>Per year</th>'+sc.map(s=>'<th>'+s.n+'</th>').join('')+'</tr></thead><tbody>'+
+   row('Electricity savings (₹)',()=>fmt(sav))+
+   row('Credit income (₹)',s=>s.p?fmt(s.inc):'–')+
+   row('MRV cost (₹)',s=>s.p?fmt(s.mrv):'–')+
+   row('Net carbon income (₹)',s=>s.p?fmt(s.net):'–')+
+   row('Total yearly benefit (₹)',s=>fmt(s.ben))+
+   row('Payback (years)',s=>s.pb===null?'n/a':fmt(s.pb,1),'key')+'</tbody></table>';
+  if(sc.some(s=>s.p&&s.net<0))h+='<p class="warn">In at least one scenario, MRV cost is higher than credit income, so no carbon income is counted there. Small projects often need to be bundled to cover MRV costs.</p>';
+  $('sTbl').innerHTML=h;
+}
+document.querySelectorAll('#kw,#yld,#cpk,#tar,#ef,#fx,#p1,#p2,#p3,#mrv').forEach(e=>e.addEventListener('input',solar));
 solar();
 
 /* [conc low, conc high, index low, index high] */
