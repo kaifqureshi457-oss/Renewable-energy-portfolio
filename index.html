@@ -7,20 +7,15 @@
 <meta name="description" content="Interactive solar PV, carbon & sustainability analytics portfolio by Kaif Qureshi">
 <style>
 :root{--bg:#0f1720;--card:#17222e;--ink:#e8eef4;--mute:#9fb0c0;--acc:#f5b82e;--acc2:#3ecf8e;--line:#26364a}
-*{box-sizing:border-box}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--acc)}
 header{position:sticky;top:0;z-index:5;background:#0f1720ee;border-bottom:1px solid var(--line)}
-.bar{max-width:1050px;margin:auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.bar,main{max-width:1050px;margin:auto}.bar{padding:10px 18px}main{padding:0 18px 60px}
 nav a{margin-right:14px;text-decoration:none;color:var(--mute);font-size:14px}
-.toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.toggle button{background:none;border:0;color:var(--mute);padding:7px 14px;cursor:pointer;font-size:13px}
-.toggle button.on{background:var(--acc);color:#111;font-weight:600}
-main{max-width:1050px;margin:auto;padding:0 18px 60px}
-section{padding:36px 0 6px}
+section{padding:36px 0 6px;scroll-margin-top:50px}
 h1{font-size:clamp(28px,5vw,44px);margin:.2em 0}
 h2{font-size:24px;margin:0 0 14px;border-left:4px solid var(--acc);padding-left:10px}
-.hero{padding:50px 0 10px}
 .tag{color:var(--acc2);font-weight:600;letter-spacing:.04em;font-size:13px;text-transform:uppercase}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -46,14 +41,18 @@ table.sc th:first-child,table.sc td:first-child{text-align:left}
 table.sc tr.key td{font-weight:700;color:var(--acc)}
 .warn{color:var(--acc);font-size:14px}
 .links a{margin-right:14px;font-size:14px}
+.bars{margin-top:14px}
+.b{display:grid;grid-template-columns:80px 1fr 56px;gap:8px;align-items:center;font-size:14px;margin:7px 0}
+.b i{display:block;height:14px;border-radius:4px;background:var(--acc2);transition:width .4s}
+.b span:last-child{text-align:right}
 </style>
 </head>
 <body>
 <header><div class="bar">
-<nav><a href="#about">About</a><a href="#tools">Tools</a><a href="#research">Research</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></nav>
+<nav><a href="#about">About</a><a href="#tools">Tools</a><a href="#cities">City Air</a><a href="#research">Research</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main>
-<section class="hero" id="about">
+<section id="about">
 <div class="tag">Solar Energy &amp; Sustainability Portfolio</div>
 <h1>Kaif Qureshi</h1>
 <p>Bachelor in Solar Energy graduate (Jamia Millia Islamia) and data analyst working on solar PV, grid integration, carbon markets (CCP framework, MRV) and rural energy access in India. I want to build a renewable energy and sustainability business in Germany or across Europe.</p>
@@ -63,14 +62,12 @@ table.sc tr.key td{font-weight:700;color:var(--acc)}
 
 <section><h2>Profile</h2><div class="grid">
 <div class="card"><h3>Background</h3><p class="mute">Bachelor in Solar Energy (Faculty of Natural Sciences, Dept. of Physics, JMI) with mathematics and entrepreneurship coursework.</p></div>
-<div class="card"><h3>Research focus</h3><p class="mute">Carbon credit financing for rural solar microgrids and urban air quality governance across five global cities (preprints, not peer-reviewed).</p></div>
+<div class="card"><h3>Research focus</h3><p class="mute">Carbon credit financing for rural solar microgrids and urban air quality trends across five global cities (available on SSRN).</p></div>
 <div class="card"><h3>Goal</h3><p class="mute">Europe leads on energy transition policy, grid integration and sustainability reporting. I want to bring that knowledge back to scalable clean energy enterprises.</p></div>
-
-<div class="card"><h3>Data Analyst Associate, Quarks (Noida)</h3>
-<p class="mute">May 2025 to Sep 2025</p>
+<div class="card"><h3>Data Analyst, Quarks (Noida)</h3><p class="mute">May 2025 to Sep 2025</p>
 <ul class="mute"><li>Extracted, cleaned and validated datasets for business reporting</li><li>Automated recurring reports, reducing manual work</li><li>Built dashboards and summaries for senior management</li></ul></div>
-<div class="card"><h3>Solar Intern, JMI Solar Research Unit</h3>
-<p class="mute">Jul 2023 to Jul 2024</p>
+<div class="card"><h3>Solar Design Engineer (Internship), SunSource Energy</h3><p class="mute">Internship in solar design engineering.</p></div>
+<div class="card"><h3>Sixth-Semester Project, Solar Research at JMI</h3><p class="mute">Jul 2023 to Jul 2024</p>
 <ul class="mute"><li>Designed a 5 kW grid-tied solar PV system in AutoCAD (site assessment, component selection, layout, documentation)</li><li>Contributed to the techno-commercial analysis of JMI's 2.5 MWp solar plant</li><li>Hands-on work with PV installation, configuration and performance optimisation</li></ul></div>
 <div class="card"><h3>Core skills</h3><ul class="mute"><li>Solar PV design &amp; grid integration</li><li>Carbon markets, CCP, MRV</li><li>Python, data analysis and dashboards</li><li>CSRD/ESRS sustainability reporting</li></ul></div>
 </div></section>
@@ -79,44 +76,43 @@ table.sc tr.key td{font-weight:700;color:var(--acc)}
 <h2>Interactive Tools</h2>
 <p class="mute">Enter your own values below and the results update instantly. Both calculators are built with HTML and JavaScript.</p>
 <div class="grid">
-
 <div class="card wide">
 <h3>Solar Energy &amp; Carbon Payback Calculator</h3>
 <p class="mute">Fetch the yearly solar yield for any location (PVGIS, with NASA POWER as backup), then see payback with and without carbon credits. Carbon income is credit price minus verification (MRV) cost.</p>
 <div class="row">
-<div><label>Latitude</label><input id="lat" type="number" value="28.56" step="any"></div>
-<div><label>Longitude</label><input id="lon" type="number" value="77.28" step="any"></div>
+<div><label for="lat">Latitude</label><input id="lat" type="number" value="28.56" step="any"></div>
+<div><label for="lon">Longitude</label><input id="lon" type="number" value="77.28" step="any"></div>
 </div>
 <button class="btn alt" id="fetchY" type="button">Get yearly solar yield for this location</button>
 <span class="mute" id="yStatus" role="status" aria-live="polite"></span>
 <div class="row">
-<div><label>System size (kW)</label><input id="kw" type="number" value="100" step="0.5" min="0.1"></div>
-<div><label>Yearly yield (kWh per kW)</label><input id="yld" type="number" value="1450" step="1" min="1"></div>
-<div><label>Cost (₹/kW)</label><input id="cpk" type="number" value="70000" step="1000"></div>
-<div><label>Tariff (₹/kWh)</label><input id="tar" type="number" value="7" step="0.5"></div>
-<div><label>Grid CO₂ (kg/kWh)</label><input id="ef" type="number" value="0.82" step="0.01"></div>
-<div><label>USD to INR</label><input id="fx" type="number" value="85" step="0.5"></div>
-<div><label>Credit price low (USD/tCO₂)</label><input id="p1" type="number" value="5" step="0.5" min="0"></div>
-<div><label>Credit price medium (USD/tCO₂)</label><input id="p2" type="number" value="10" step="0.5" min="0"></div>
-<div><label>Credit price high (USD/tCO₂)</label><input id="p3" type="number" value="20" step="0.5" min="0"></div>
-<div><label>MRV cost (₹/year)</label><input id="mrv" type="number" value="40000" step="1000" min="0"></div>
+<div><label for="kw">System size (kW)</label><input id="kw" type="number" value="100" step="0.5" min="0.1"></div>
+<div><label for="yld">Yearly yield (kWh per kW)</label><input id="yld" type="number" value="1450" step="1" min="1"></div>
+<div><label for="cpk">Cost (₹/kW)</label><input id="cpk" type="number" value="70000" step="1000"></div>
+<div><label for="tar">Tariff (₹/kWh)</label><input id="tar" type="number" value="7" step="0.5"></div>
+<div><label for="ef">Grid CO₂ (kg/kWh)</label><input id="ef" type="number" value="0.82" step="0.01"></div>
+<div><label for="fx">USD to INR</label><input id="fx" type="number" value="85" step="0.5"></div>
+<div><label for="p1">Credit price low (USD/tCO₂)</label><input id="p1" type="number" value="5" step="0.5" min="0"></div>
+<div><label for="p2">Credit price medium (USD/tCO₂)</label><input id="p2" type="number" value="10" step="0.5" min="0"></div>
+<div><label for="p3">Credit price high (USD/tCO₂)</label><input id="p3" type="number" value="20" step="0.5" min="0"></div>
+<div><label for="mrv">MRV cost (₹/year)</label><input id="mrv" type="number" value="40000" step="1000" min="0"></div>
 </div>
-<button class="btn" onclick="solar()">Calculate</button>
+<button class="btn" type="button" onclick="solar()">Calculate</button>
 <div class="row" id="sOut" style="margin-top:10px"></div>
 <div class="tblwrap" id="sTbl"></div>
 <p class="mute">Method: energy = size × yearly yield. CO₂ avoided = energy × grid factor. Credit income = CO₂ avoided × price × exchange rate. Net carbon income = credit income minus MRV cost (counted as zero if negative). Payback = capital cost ÷ yearly benefit. This is a directional estimate, not a project quote or a credit issuance. All inputs are editable assumptions; the prices, exchange rate and grid factor shown are examples, so check current values. If you have no location data, yearly yield = peak sun hours × 365 × performance ratio.</p>
 </div>
 
-<div class="card">
+<div class="card wide">
 <h3>AQI Calculator</h3>
 <p class="mute">Enter pollutant readings to get the AQI. The higher of the two sub-indices is the AQI.</p>
-<label>Standard</label>
+<label for="std">Standard</label>
 <select id="std"><option value="cpcb">India CPCB (24-hour)</option><option value="epa">US EPA (24-hour)</option></select>
 <div class="row">
-<div><label>PM2.5 (µg/m³)</label><input id="a25" type="number" value="85" min="0" step="0.1"></div>
-<div><label>PM10 (µg/m³)</label><input id="a10" type="number" value="160" min="0" step="1"></div>
+<div><label for="a25">PM2.5 (µg/m³)</label><input id="a25" type="number" value="85" min="0" step="0.1"></div>
+<div><label for="a10">PM10 (µg/m³)</label><input id="a10" type="number" value="160" min="0" step="1"></div>
 </div>
-<button class="btn" onclick="aqi()">Calculate AQI</button>
+<button class="btn" type="button" onclick="aqi()">Calculate AQI</button>
 <div style="margin-top:12px"><span class="big" id="aV">--</span> <span class="pill" id="aC">--</span></div>
 <p class="mute" id="aN"></p>
 <p class="mute">Uses the published breakpoint tables for each standard. This is a calculator for readings you enter, not a live feed.</p>
@@ -124,12 +120,24 @@ table.sc tr.key td{font-weight:700;color:var(--acc)}
 </div>
 </section>
 
+<section id="cities"><h2>City Air Quality Explorer</h2>
+<div class="card">
+<p class="mute">Annual averages from my five-city study, 2018–2022. Choose a pollutant and a year.</p>
+<div class="row">
+<div><label for="pol">Pollutant</label><select id="pol"><option value="pm">PM2.5</option><option value="no2">NO₂</option></select></div>
+<div><label for="yr2">Year: <b id="yrL">2022</b></label><input id="yr2" type="range" min="2018" max="2022" value="2022"></div>
+</div>
+<div class="bars" id="bars"></div>
+<p class="mute" id="cNote" role="status"></p>
+<p class="mute">µg/m³. Networks differ between cities: London is one station (North Kensington) and Tokyo uses fiscal years, so compare with care. Historical data, not a live feed.</p>
+</div></section>
+
 <section id="research"><h2>Research Reports</h2><div class="grid">
-<div class="card"><h3>Carbon Credits &amp; Rural Solar Microgrids</h3><p class="mute">Preprint (not peer-reviewed). Models how CCP-labelled carbon revenue makes rural microgrids viable.</p>
+<div class="card"><h3>Carbon Credits &amp; Rural Solar Microgrids</h3><p class="mute">Posted on SSRN (Elsevier). Models how CCP-labelled carbon revenue makes rural microgrids viable.</p>
 <a class="btn" href="carbon_credits_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="carbon_credits_report.pdf" download>Download</a>
 <p class="links"><a href="https://doi.org/10.2139/ssrn.6703118" target="_blank" rel="noopener">SSRN page (DOI)</a></p>
 </div>
-<div class="card"><h3>Urban Air Quality Governance: Five Global Cities</h3><p class="mute">Preprint (not peer-reviewed). Explores how governance capacity shapes air quality recovery.</p>
+<div class="card"><h3>Urban Air Quality and Governance: Five Global Cities</h3><p class="mute">Posted on SSRN (Elsevier). Compares annual PM2.5 and NO₂ in five global cities, 2018–2022.</p>
 <a class="btn" href="kaif_qureshi_report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="kaif_qureshi_report.pdf" download>Download</a>
 <p class="links"><a href="https://doi.org/10.2139/ssrn.6339520" target="_blank" rel="noopener">SSRN page (DOI)</a></p>
 </div>
@@ -138,7 +146,7 @@ table.sc tr.key td{font-weight:700;color:var(--acc)}
 <section id="certs"><h2>Certificates &amp; Experience</h2><div class="card">
 <p class="mute">Certification: CSRD/ESRS. Certificates and experience documents are in one PDF.</p>
 <a class="btn" href="certificates%20experiecnces.pdf" target="_blank" rel="noopener">Open PDF</a>
-<button class="btn alt" onclick="document.getElementById('cb').innerHTML='<iframe src=&quot;certificates%20experiecnces.pdf&quot; title=&quot;Certificates&quot;></iframe>';this.remove()">Preview here</button>
+<button class="btn alt" type="button" onclick="document.getElementById('cb').innerHTML='<iframe src=&quot;certificates%20experiecnces.pdf&quot; title=&quot;Certificates&quot;></iframe>';this.remove()">Preview here</button>
 <div id="cb"></div></div></section>
 
 <section id="contact"><h2>Contact</h2><div class="card">
@@ -156,7 +164,7 @@ $('yr').textContent=new Date().getFullYear();
 const kv=(a,b)=>'<div class="kpi"><span class="mute">'+a+'</span><b>'+b+'</b></div>';
 const fmt=(n,d)=>n.toLocaleString('en-IN',{maximumFractionDigits:d===undefined?0:d});
 
-/* ---------- Solar yield: PVGIS first, NASA POWER as backup ---------- */
+/* Solar yield: PVGIS first, NASA POWER as backup */
 function getJSON(url){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
   return fetch(url,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
@@ -181,7 +189,7 @@ $('fetchY').addEventListener('click',()=>{
    .catch(()=>{st.textContent=' Could not fetch solar data. Type the yearly yield by hand (peak sun hours × 365 × performance ratio).'});
 });
 
-/* ---------- Payback with real carbon income (no fixed 45-55% rule) ---------- */
+/* Payback with carbon income */
 function solar(){
   const kw=+$('kw').value,y=+$('yld').value,cpk=+$('cpk').value,t=+$('tar').value,ef=+$('ef').value,fx=+$('fx').value,mrv=+$('mrv').value;
   const pr=[+$('p1').value,+$('p2').value,+$('p3').value];
@@ -208,7 +216,7 @@ function solar(){
 document.querySelectorAll('#kw,#yld,#cpk,#tar,#ef,#fx,#p1,#p2,#p3,#mrv').forEach(e=>e.addEventListener('input',solar));
 solar();
 
-/* [conc low, conc high, index low, index high] */
+/* AQI: [conc low, conc high, index low, index high] */
 const BP={
  cpcb:{p25:[[0,30,0,50],[30,60,51,100],[60,90,101,200],[90,120,201,300],[120,250,301,400],[250,500,401,500]],
        p10:[[0,50,0,50],[50,100,51,100],[100,250,101,200],[250,350,201,300],[350,430,301,400],[430,600,401,500]],
@@ -232,6 +240,22 @@ function aqi(){
 }
 document.querySelectorAll('#std,#a25,#a10').forEach(e=>e.addEventListener('input',aqi));
 aqi();
+
+/* City explorer: annual means 2018–2022 */
+const CITY={
+ pm:{'New York':[7,6.6,6.1,6.5,5.8],'London':[9.2,10,8,9,9],'Delhi':[115,108,95,105,98],'Beijing':[51,42,38,33,30],'Tokyo':[12.4,10.5,9.8,8.5,9]},
+ no2:{'New York':[32,29.3,28.6,29.5,27.6],'London':[29.1,27.4,21,20,18],'Delhi':[48,45,39,40,40],'Beijing':[42,37,29,26,23],'Tokyo':[28.2,26.3,24.4,22.6,22.6]}
+};
+function cities(){
+  const k=$('pol').value,i=$('yr2').value-2018,who=k==='pm'?5:10;
+  const rows=Object.entries(CITY[k]).map(([n,v])=>[n,v[i]]).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(...Object.values(CITY[k]).flat());
+  $('yrL').textContent=2018+i;
+  $('bars').innerHTML=rows.map(([n,v])=>'<div class="b"><span>'+n+'</span><span><i style="width:'+(v/max*100)+'%"></i></span><span>'+v+'</span></div>').join('');
+  $('cNote').textContent='WHO annual guideline: '+who+' µg/m³. Highest here: '+rows[0][0]+', '+(rows[0][1]/who).toFixed(1)+' times the guideline.';
+}
+$('pol').addEventListener('input',cities);$('yr2').addEventListener('input',cities);
+cities();
 </script>
 </body>
 </html>
