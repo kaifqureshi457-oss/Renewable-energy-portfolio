@@ -23,6 +23,6 @@ Notes
 The calculators give estimates, not project quotes or official readings. The city data are historical annual averages, and monitoring methods differ between cities.
 
 Contact
-Email: kaifqureshi457@gmail.com
+Email
 LinkedIn
 GitHub
